@@ -6,7 +6,7 @@ const RestaurantList = () => {
     const navigate = useNavigate();
     const handleDelete = async(id) => {
         if(window.confirm("Are you really want to delete this restaurant?")) {
-            await fetch(`http://localhost:8000/api/v1/restaurants/${id}`, {
+            await fetch(`https://swiggy-backend-jxw2.onrender.com/api/v1/restaurants/${id}`, {
                 method: "DELETE",
             });
             window.location.reload();

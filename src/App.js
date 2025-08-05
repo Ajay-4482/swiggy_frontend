@@ -48,7 +48,7 @@ function App() {
   useEffect(()=>{
     const fetchRestaurants = async() => {
       try{
-        const response = await fetch("http://localhost:8000/api/v1/restaurants");
+        const response = await fetch("https://swiggy-backend-jxw2.onrender.com/api/v1/restaurants");
         if (response.ok) {
           const data = await response.json();
           setRestaurants(data.data.restaurants);

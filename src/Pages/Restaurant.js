@@ -13,7 +13,7 @@ const Restaurant=()=>{
     useEffect(()=> {
         const fetchData = async() => {
             try{
-                const response = await fetch("http://localhost:8000/api/v1/menus");
+                const response = await fetch("https://swiggy-backend-jxw2.onrender.com/api/v1/menus");
                 const data = await response.json();
                 setMenu(data.data || []);
             }catch(err) {
