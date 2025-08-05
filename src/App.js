@@ -1,23 +1,70 @@
-import logo from './logo.svg';
+import { Outlet } from 'react-router-dom';
 import './App.css';
+import Header from './Common/Header';
+import { useEffect, useState } from 'react';
 
 function App() {
+  const [restaurants, setRestaurants] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [cartItems, setCartItems] = useState([]);
+
+  // add Items in cart
+  const addItem = (item) => {
+    const existingIndex = cartItems.findIndex(
+      (cartItem) => cartItem.card?.info.id === item.card?.info.id
+    );
+    if(existingIndex !== -1) {
+      const updateCart = [...cartItems];
+      updateCart[existingIndex].quantity += 1;
+
+      console.log("Updated quantity:", updateCart[existingIndex].quantity);
+     console.log("Cart after update:", updateCart);
+      setCartItems(updateCart);
+    }else{
+      setCartItems([...cartItems, {...item, quantity:1}]);
+    }
+  };
+
+  const removeItem = (item) => {
+    const existingIndex = cartItems.findIndex(
+      (cartItem) => cartItem.card?.info.id === item.card?.info.id
+    );
+    if(existingIndex !== -1) {
+      const updateCart = [...cartItems];
+      if(updateCart[existingIndex].quantity>1){
+        updateCart[existingIndex].quantity -= 1;
+      }else{
+        updateCart.splice(existingIndex,1);
+      }
+      
+      setCartItems(updateCart);
+    }
+  };
+
+  const clearCart = () => {
+    setCartItems([]);
+  }
+
+  useEffect(()=>{
+    const fetchRestaurants = async() => {
+      try{
+        const response = await fetch("http://localhost:8000/api/v1/restaurants");
+        if (response.ok) {
+          const data = await response.json();
+          setRestaurants(data.data.restaurants);
+        }
+      }catch(err){
+          console.error("Failed to fetch Restaurant.json:", err);
+      }finally{
+        setLoading(false);
+      }
+    }
+    fetchRestaurants();
+  },[])
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Header cartItems={cartItems}></Header>
+      <Outlet context={{restaurants, loading, cartItems, setCartItems, addItem, removeItem, clearCart}}></Outlet>
     </div>
   );
 }

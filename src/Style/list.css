@@ -1,0 +1,97 @@
+.restaurant {
+  padding: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.restaurant > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+  gap: 12px;        /* spacing between heading and button */
+  margin-top: -24px;
+}
+
+.restaurant h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.add-btn-wrapper {
+  margin-bottom: 20px;
+}
+
+.add-btn-wrapper button {
+  background-color: #2ecc71;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-btn-wrapper button:hover {
+  background-color: #27ae60;
+}
+
+
+.restaurant button {
+  background-color: #2ecc71;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.restaurant button:hover {
+  background-color: #27ae60;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+th {
+  background-color: #f8f8f8;
+  font-weight: 600;
+  color: #333;
+}
+
+td {
+  color: #555;
+}
+
+td button {
+  background-color: #00b894;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+td button:hover {
+  background-color: #009973;
+}

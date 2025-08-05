@@ -3,11 +3,52 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import {createBrowserRouter, RouterProvider} from 'react-router-dom';
+import Help from './Pages/Help';
+import Search from './Pages/Search';
+import Restaurant from './Pages/Restaurant';
+import Home from './Pages/Home';
+import Cart from './Pages/Cart';
+import PageNotFound from './Pages/PageNotFound';
+import RestaurantList from './Pages/RestaurantList';
+import CreateRestaurant from './Pages/CreateRestaurant';
+
+const res=createBrowserRouter([{
+  path:"/",
+  element:<App></App>,
+  children:[{
+    path:"/",
+    element:<Home></Home>,
+  },{
+    path:"/help",
+    element:<Help></Help>
+  },{
+    path:"/cart",
+    element:<Cart></Cart>,
+  },{
+    path:"/restaurant/:resId",
+    element:<Restaurant></Restaurant>
+  },{
+    path:"/search",
+    element:<Search></Search>
+  },{
+    path:"/list",
+    element: <RestaurantList></RestaurantList>
+  },{
+    path:"/create",
+    element: <CreateRestaurant></CreateRestaurant>
+  },
+  {
+    path:"*",
+    element:<PageNotFound></PageNotFound>
+  }
+ ],
+},]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={res}></RouterProvider>
   </React.StrictMode>
 );
 
